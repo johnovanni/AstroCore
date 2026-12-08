@@ -43,6 +43,12 @@ public readonly struct Matrix3d
         return new(c, -s, 0, s, c, 0, 0, 0, 1);
     }
 
+    /// <summary>The transpose (the inverse, for a rotation matrix).</summary>
+    public Matrix3d Transpose() =>
+        new(_m11, _m21, _m31,
+            _m12, _m22, _m32,
+            _m13, _m23, _m33);
+
     public static Vector3d operator *(Matrix3d m, Vector3d v) =>
         new(m._m11 * v.X + m._m12 * v.Y + m._m13 * v.Z,
             m._m21 * v.X + m._m22 * v.Y + m._m23 * v.Z,

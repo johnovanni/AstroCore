@@ -75,4 +75,67 @@ public class BodyRotationTests
         var pos = rot.ToBodyFixed(Frames.PoleVector(a0, d0), j2000Utc);
         Assert.Equal(90.0, pos.LatitudeDeg, 4);
     }
+
+    public static TheoryData<string, DateTime> BodiesAndDates()
+    {
+        var d = new TheoryData<string, DateTime>();
+        foreach (var b in new[] { "earth", "moon", "mars" })
+            foreach (var t in new[] { U(2026, 12, 8, 0, 0), U(1000, 1, 1, 0, 0), U(3000, 12, 31, 0, 0) })
+                d.Add(b, t);
+        return d;
+    }
+
+    private static IBodyRotation Rot(string b) => b switch
+    {
+        "earth" => BodyRotations.Earth,
+        "moon" => BodyRotations.Moon,
+        _ => BodyRotations.Mars,
+    };
+
+    [Theory]
+    [MemberData(nameof(BodiesAndDates))]
+    public void BodyFixedToEcliptic_InvertsToBodyFixed(string body, DateTime t)
+    {
+        var rot = Rot(body);
+        var mt = rot.BodyFixedToEcliptic(t).Transpose();
+        var rng = new Random(12345);
+        for (int i = 0; i < 20; i++)
+        {
+            var v = new Vector3d(rng.NextDouble() - 0.5, rng.NextDouble() - 0.5, rng.NextDouble() - 0.5).Normalized();
+            var a = rot.ToBodyFixed(v, t).ToUnitVector();
+            var b = GeoPosition.FromVector(mt * v).ToUnitVector();
+            double angleDeg = Math.Atan2(Vector3d.Cross(a, b).Length, Vector3d.Dot(a, b)) / Frames.Deg; // acos is ill-conditioned near 0
+            Assert.True(angleDeg < 1e-9, $"{body} {t:o} dir {i}: angle {angleDeg}");
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(BodiesAndDates))]
+    public void BodyFixedToEcliptic_IsProperRotation(string body, DateTime t)
+    {
+        var m = Rot(body).BodyFixedToEcliptic(t);
+        var c1 = m * new Vector3d(1, 0, 0);
+        var c2 = m * new Vector3d(0, 1, 0);
+        var c3 = m * new Vector3d(0, 0, 1);
+        var prod = m.Transpose() * m;
+        var id = Matrix3d.Identity;
+        foreach (var e in new[] { new Vector3d(1, 0, 0), new Vector3d(0, 1, 0), new Vector3d(0, 0, 1) })
+        {
+            var d = prod * e - id * e;
+            Assert.True(d.Length < 1e-12, $"M^T M != I: {d}");
+        }
+        double det = Vector3d.Dot(c1, Vector3d.Cross(c2, c3));
+        Assert.True(Math.Abs(det - 1) < 1e-12, $"det {det}");
+    }
+
+    [Fact]
+    public void EarthPoleAtJ2000()
+    {
+        var t = new DateTime(2000, 1, 1, 11, 58, 56, DateTimeKind.Utc);
+        IBodyRotation earth = BodyRotations.Earth;
+        var pole = earth.BodyFixedToEcliptic(t) * new Vector3d(0, 0, 1);
+        var expected = new Vector3d(0, Math.Sin(Frames.ObliquityJ2000), Math.Cos(Frames.ObliquityJ2000));
+        double angleDeg = Math.Atan2(Vector3d.Cross(pole, expected).Length, Vector3d.Dot(pole, expected)) / Frames.Deg;
+        Assert.True(angleDeg < 0.01, $"angle {angleDeg}");
+    }
 }
