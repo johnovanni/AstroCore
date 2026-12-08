@@ -7,4 +7,11 @@ public static class BodyRotations
     public static IauRotationModel Sun { get; } = new(IauRotationElements.Sun);
     public static IauRotationModel Moon { get; } = new(IauRotationElements.Moon);
     public static IauRotationModel Mars { get; } = new(IauRotationElements.Mars);
+    public static IauRotationModel Mercury { get; } = new(IauRotationElements.Mercury);
+    public static IauRotationModel Venus { get; } = new(IauRotationElements.Venus);
+    public static IauRotationModel Jupiter { get; } = new(IauRotationElements.Jupiter);
+    public static IauRotationModel Saturn { get; } = new(IauRotationElements.Saturn);
+    public static IauRotationModel Uranus { get; } = new(IauRotationElements.Uranus);
+    public static IauRotationModel Neptune { get; } = new(IauRotationElements.Neptune);
+    public static IauRotationModel Pluto { get; } = new(IauRotationElements.Pluto);
 }

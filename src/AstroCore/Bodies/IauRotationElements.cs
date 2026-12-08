@@ -106,4 +106,111 @@ public sealed record IauRotationElements(Polynomial Alpha0, Polynomial Delta0, P
             new PeriodicTerm(0, 0, 0.000001, 104.792680, 95700.4387578 / DaysPerCentury, 0),
             new PeriodicTerm(0, 0, 0.584542, 95.391654, 0.5042615 / DaysPerCentury, 0),
         ]);
+
+    // ---- Stage 2 bodies: Mercury to Pluto. ----
+    // Source for all of them: Archinal et al. 2018 (IAU WGCCRE 2015 report), Celest. Mech. Dyn. Astr. 130:22,
+    // doi:10.1007/s10569-017-9805-5, Table 1, as carried by NAIF pck00011.tpc (BODYnnn_POLE_RA/DEC/PM and the
+    // BODYn_NUT_PREC_ANGLES kernel variables). T is Julian centuries and d days from J2000 TDB.
+
+    /// <summary>
+    /// Mercury. Archinal et al. 2018 (2015 report), doi:10.1007/s10569-017-9805-5, Table 1 (NAIF pck00011.tpc, BODY199_*
+    /// and BODY1_NUT_PREC_ANGLES; the angle rates are the per-day values quoted in the kernel comments):
+    /// α0 = 281.0103 − 0.0328T; δ0 = 61.4155 − 0.0049T;
+    /// W = 329.5988 + 6.1385108d + 0.01067257 sin M1 − 0.00112309 sin M2 − 0.00011040 sin M3 − 0.00002539 sin M4
+    ///     − 0.00000571 sin M5,
+    /// with M1 = 174.7910857 + 4.092335d, M2 = 349.5821714 + 8.184670d, M3 = 164.3732571 + 12.277005d,
+    /// M4 = 339.1643429 + 16.369340d, M5 = 153.9554286 + 20.461675d.
+    /// </summary>
+    public static IauRotationElements Mercury { get; } = new(
+        new Polynomial(281.0103, -0.0328, 0),
+        new Polynomial(61.4155, -0.0049, 0),
+        new Polynomial(329.5988, 6.1385108, 0),
+        [
+            //               α amp  δ amp  W amp          phase         rate (deg/day)
+            new PeriodicTerm(0, 0, 0.01067257, 174.7910857, 4.092335, 0),    // M1
+            new PeriodicTerm(0, 0, -0.00112309, 349.5821714, 8.184670, 0),   // M2
+            new PeriodicTerm(0, 0, -0.00011040, 164.3732571, 12.277005, 0),  // M3
+            new PeriodicTerm(0, 0, -0.00002539, 339.1643429, 16.369340, 0),  // M4
+            new PeriodicTerm(0, 0, -0.00000571, 153.9554286, 20.461675, 0),  // M5
+        ]);
+
+    /// <summary>
+    /// Venus. Archinal et al. 2018 (2015 report), Table 1 (NAIF pck00011.tpc, BODY299_*; unchanged from the 2009 report):
+    /// α0 = 272.76; δ0 = 67.16; W = 160.20 − 1.4813688d (retrograde: W decreases).
+    /// </summary>
+    public static IauRotationElements Venus { get; } = new(
+        new Polynomial(272.76, 0, 0),
+        new Polynomial(67.16, 0, 0),
+        new Polynomial(160.20, -1.4813688, 0),
+        []);
+
+    /// <summary>
+    /// Jupiter, System III (the rotation of the magnetic field). Archinal et al. 2018 (2015 report), Table 1
+    /// (NAIF pck00011.tpc, BODY599_* and BODY5_NUT_PREC_ANGLES 11–15; angle rates are per Julian century T in the table,
+    /// kept as printed and divided by 36525 here):
+    /// α0 = 268.056595 − 0.006499T + 0.000117 sin Ja + 0.000938 sin Jb + 0.001432 sin Jc + 0.000030 sin Jd + 0.002150 sin Je;
+    /// δ0 = 64.495303 + 0.002413T + 0.000050 cos Ja + 0.000404 cos Jb + 0.000617 cos Jc − 0.000013 cos Jd + 0.000926 cos Je;
+    /// W  = 284.95 + 870.5360000d;
+    /// Ja = 99.360714 + 4850.4046T, Jb = 175.895369 + 1191.9605T, Jc = 300.323162 + 262.5475T,
+    /// Jd = 114.012305 + 6070.2476T, Je = 49.511251 + 64.3000T.
+    /// The δ0 amplitudes pair with Ja..Je in this order in pck00011.tpc (BODY599_NUT_PREC_DEC entries 11–15).
+    /// </summary>
+    public static IauRotationElements Jupiter { get; } = new(
+        new Polynomial(268.056595, -0.006499, 0),
+        new Polynomial(64.495303, 0.002413, 0),
+        new Polynomial(284.95, 870.5360000, 0),
+        [
+            //               α amp (sin)  δ amp (cos)  W amp  phase        rate (deg/day)
+            new PeriodicTerm(0.000117, 0.000050, 0, 99.360714, 4850.4046 / DaysPerCentury, 0),   // Ja
+            new PeriodicTerm(0.000938, 0.000404, 0, 175.895369, 1191.9605 / DaysPerCentury, 0),  // Jb
+            new PeriodicTerm(0.001432, 0.000617, 0, 300.323162, 262.5475 / DaysPerCentury, 0),   // Jc
+            new PeriodicTerm(0.000030, -0.000013, 0, 114.012305, 6070.2476 / DaysPerCentury, 0), // Jd
+            new PeriodicTerm(0.002150, 0.000926, 0, 49.511251, 64.3000 / DaysPerCentury, 0),     // Je
+        ]);
+
+    /// <summary>
+    /// Saturn, System III. Archinal et al. 2018 (2015 report), Table 1 (NAIF pck00011.tpc, BODY699_*; no periodic terms in
+    /// the 2015 report — its S1–S6 angles are for the satellites):
+    /// α0 = 40.589 − 0.036T; δ0 = 83.537 − 0.004T; W = 38.90 + 810.7939024d.
+    /// </summary>
+    public static IauRotationElements Saturn { get; } = new(
+        new Polynomial(40.589, -0.036, 0),
+        new Polynomial(83.537, -0.004, 0),
+        new Polynomial(38.90, 810.7939024, 0),
+        []);
+
+    /// <summary>
+    /// Uranus. Archinal et al. 2018 (2015 report), Table 1 (NAIF pck00011.tpc, BODY799_*; retrograde, its U1–U16 angles are
+    /// for the satellites): α0 = 257.311; δ0 = −15.175; W = 203.81 − 501.1600928d (W decreases).
+    /// </summary>
+    public static IauRotationElements Uranus { get; } = new(
+        new Polynomial(257.311, 0, 0),
+        new Polynomial(-15.175, 0, 0),
+        new Polynomial(203.81, -501.1600928, 0),
+        []);
+
+    /// <summary>
+    /// Neptune. Archinal et al. 2018 (2015 report), Table 1 (NAIF pck00011.tpc, BODY899_*, BODY8_NUT_PREC_ANGLES first angle):
+    /// α0 = 299.36 + 0.70 sin N; δ0 = 43.46 − 0.51 cos N; W = 249.978 + 541.1397757d − 0.48 sin N;
+    /// N = 357.85 + 52.316T. (α0 and W use sin N, δ0 uses cos N, the same form as PeriodicTerm.) The satellite angles
+    /// N1–N7 are not needed for the planet.
+    /// </summary>
+    public static IauRotationElements Neptune { get; } = new(
+        new Polynomial(299.36, 0, 0),
+        new Polynomial(43.46, 0, 0),
+        new Polynomial(249.978, 541.1397757, 0),
+        [
+            new PeriodicTerm(0.70, -0.51, -0.48, 357.85, 52.316 / DaysPerCentury, 0), // N
+        ]);
+
+    /// <summary>
+    /// Pluto. Archinal et al. 2018 (2015 report), Table 1 (NAIF pck00011.tpc, BODY999_*; unchanged from the 2009 report):
+    /// α0 = 132.993; δ0 = −6.163; W = 302.695 + 56.3625225d (the W rate is positive in the
+    /// table, so W increases about the IAU pole, unlike Venus and Uranus).
+    /// </summary>
+    public static IauRotationElements Pluto { get; } = new(
+        new Polynomial(132.993, 0, 0),
+        new Polynomial(-6.163, 0, 0),
+        new Polynomial(302.695, 56.3625225, 0),
+        []);
 }
