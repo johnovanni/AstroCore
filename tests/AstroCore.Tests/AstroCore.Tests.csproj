@@ -20,10 +20,12 @@
 
   <ItemGroup>
     <None Include="Data\horizons-subpoints.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Data\horizons-positions.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AstroCore\AstroCore.csproj" />
+    <ProjectReference Include="..\..\src\AstroCore.Ephemeris\AstroCore.Ephemeris.csproj" />
   </ItemGroup>
 
 </Project>

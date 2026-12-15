@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AstroCore\AstroCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Written by tools/ephemeris/build_ephemeris.py. -->
+    <EmbeddedResource Include="Data\planets-1949-2051.eph" LogicalName="planets-1949-2051.eph" />
+  </ItemGroup>
+
+</Project>

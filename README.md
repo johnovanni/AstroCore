@@ -10,6 +10,8 @@ so that several apps can use the same orbit maths; consumers add it as a git sub
 - `AstroCore.Bodies`: `IBodyRotation`, `EarthRotationModel`, `IauRotationModel` and `IauRotationElements`, `BodyRotations`, `BodyConstants`, `BodySubPoints`.
 - `AstroCore.Orbits`: `IOrbitModel`, `PlanetOrbit` (JPL approximate Keplerian elements), `PlanetOrbits.Mars`, `LunarOrbit`
   (ELP-2000/82 principal terms, Meeus ch. 47), `EarthOrbit`, and `EarthMoonSystem` (ready-made barycentre, Moon and Earth).
+- `AstroCore.Ephemeris` (a separate, optional library, about 3 MB of data): `PlanetEphemeris`, JPL Horizons positions of the planets,
+  Pluto and the Moon for 1950 to 2050, and `PreciseOrbit`, which puts them in front of any other `IOrbitModel`.
 
 ## Accuracy
 
@@ -20,6 +22,16 @@ Versus JPL Horizons, 2026-11-10:
 | Earth | Earth-Moon barycentre minus the Moon's offset | 0.002 deg |
 | Moon | ELP-2000/82 principal terms (Meeus, ch. 47) | 0.002 deg |
 | Sub-solar / sub-lunar point (vs Horizons apparent RA/Dec, 5 dates 2026–2030) | Sun and Moon RA/Dec of date, GMST | Sun worst 0.0092 deg, Moon worst 0.0120 deg (limit 0.05) |
+
+### AstroCore.Ephemeris
+
+Reference it only if an app needs it; `AstroCore` itself does not use it. Positions are centers of the bodies, Sun-centered
+(the Moon: Earth-centered), within 10 km of JPL Horizons from 1950 to 2050. `PreciseOrbit` glides to the other model during 1949
+and 2050 and equals it outside those years. Made by [`tools/ephemeris`](tools/ephemeris/README.md), which has the error of each body.
+
+```csharp
+IOrbitModel saturn = new PreciseOrbit("699", approximateSaturn);
+```
 
 ## Bodies
 
