@@ -79,7 +79,7 @@ public class PreciseOrbitTests
         var orbit = new PreciseOrbit("699", Saturn);
         string Source(double jd) => orbit.Describe(jd).Source;
         string OldSource(double jd) => Saturn.Describe(jd).Source;
-        Assert.Equal("Position: JPL Horizons, within 10 km. Orbit figures: " + OldSource(Jd(1980)), Source(Jd(1980)));
+        Assert.Equal("Position: JPL Horizons. Orbit figures: " + OldSource(Jd(1980)), Source(Jd(1980)));
         Assert.Equal("Position: changing between JPL Horizons and the approximate model. Orbit figures: " + OldSource(Jd(2050, 7)), Source(Jd(2050, 7)));
         Assert.Equal(OldSource(Jd(1900)), Source(Jd(1900)));
         Assert.Equal(Saturn.Describe(Jd(1980)) with { Source = "" }, orbit.Describe(Jd(1980)) with { Source = "" });

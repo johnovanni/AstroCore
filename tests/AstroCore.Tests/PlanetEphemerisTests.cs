@@ -134,9 +134,9 @@ public class PlanetEphemerisTests(ITestOutputHelper output)
     public void TheDateLimitsAreTheStartsOfTheirYears()
     {
         static double Jd(int year) => AstroTime.ToJulianDayUtc(new DateTime(year, 1, 1, 0, 0, 0, DateTimeKind.Utc));
-        Assert.Equal(Jd(1949), PlanetEphemeris.DataStartJd);
-        Assert.Equal(Jd(1950), PlanetEphemeris.FullStartJd);
-        Assert.Equal(Jd(2050), PlanetEphemeris.FullEndJd);
-        Assert.Equal(Jd(2051), PlanetEphemeris.DataEndJd);
+        Assert.Equal(PlanetEphemeris.DataStartJd, Jd(1949));
+        Assert.Equal(PlanetEphemeris.FullStartJd, Jd(1950));
+        Assert.Equal(PlanetEphemeris.FullEndJd, Jd(2050));
+        Assert.Equal(PlanetEphemeris.DataEndJd, Jd(2051));
     }
 }

@@ -50,7 +50,7 @@ public sealed class PreciseOrbit : IOrbitModel
         double weight = PlanetEphemeris.Weight(jdTT);
         if (!(weight > 0)) return figures;
         string position = weight >= 1
-            ? "JPL Horizons, within 10 km"
+            ? "JPL Horizons"
             : "changing between JPL Horizons and the approximate model";
         return figures with { Source = $"Position: {position}. Orbit figures: {figures.Source}" };
     }

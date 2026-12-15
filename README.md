@@ -26,7 +26,8 @@ Versus JPL Horizons, 2026-11-10:
 ### AstroCore.Ephemeris
 
 Reference it only if an app needs it; `AstroCore` itself does not use it. Positions are centers of the bodies, Sun-centered
-(the Moon: Earth-centered), within 10 km of JPL Horizons from 1950 to 2050. `PreciseOrbit` glides to the other model during 1949
+(the Moon: Earth-centered), within 10 km of JPL Horizons from 1950 to 2050 at the same TT instant. Dates given in UTC also carry
+the error of `AstroTime.DeltaTSeconds`, which falls from 12.6 s in 1986 (about 500 km for Mercury) to 2 s in 1992 and is at most 2 s in other years since 1972. `PreciseOrbit` glides to the other model during 1949
 and 2050 and equals it outside those years. Made by [`tools/ephemeris`](tools/ephemeris/README.md), which has the error of each body.
 
 ```csharp
