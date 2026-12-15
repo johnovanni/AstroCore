@@ -26,8 +26,8 @@ Versus JPL Horizons, 2026-11-10:
 ### AstroCore.Ephemeris
 
 Reference it only if an app needs it; `AstroCore` itself does not use it. Positions are centers of the bodies, Sun-centered
-(the Moon: Earth-centered), within 10 km of JPL Horizons from 1950 to 2050 at the same TT instant. Dates given in UTC also carry
-the error of `AstroTime.DeltaTSeconds`, which falls from 12.6 s in 1986 (about 500 km for Mercury) to 2 s in 1992 and is at most 2 s in other years since 1972. `PreciseOrbit` glides to the other model during 1949
+(the Moon: Earth-centered), within 10 km of JPL Horizons from 1950 to 2050 at the same TT instant. UTC dates are
+converted by `AstroTime.TtMinusUtcSeconds`: exact from 1972 to today, within 0.2 s in the 1965 and 1971 checks, and from 2027 on it assumes no more leap seconds. `PreciseOrbit` glides to the other model during 1949
 and 2050 and equals it outside those years. Made by [`tools/ephemeris`](tools/ephemeris/README.md), which has the error of each body.
 
 ```csharp
@@ -55,8 +55,8 @@ written by `tools/fetch-horizons-subpoints.ps1`; limit 0.05 deg, great-circle):
 |---|---|
 | Moon sub-solar | 0.0078 deg |
 | Moon sub-observer | 0.0117 deg (Horizons uses the DE441 MOON_ME frame) |
-| Mars sub-solar | 0.0104 deg |
-| Mars sub-observer | 0.0293 deg (2035-09-01, Mars at 0.39 AU: orbit-model error is magnified near opposition) |
+| Mars sub-solar | 0.0144 deg |
+| Mars sub-observer | 0.0334 deg (2035-09-01, Mars at 0.39 AU: orbit-model error is magnified near opposition) |
 | Sun sub-observer | 0.0043 deg |
 
 ## Build and test

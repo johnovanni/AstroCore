@@ -29,8 +29,28 @@ public static class AstroTime
     /// <summary>Julian Day in Terrestrial Time (used as TDB; the difference is &lt; 2 ms).</summary>
     public static double ToJulianDayTT(DateTime utc)
     {
-        double jdUtc = ToJulianDayUtc(utc);
-        return jdUtc + DeltaTSeconds(utc.Year + (utc.DayOfYear - 0.5) / 365.25) / 86400.0;
+        return ToJulianDayUtc(utc) + TtMinusUtcSeconds(utc) / 86400.0;
+    }
+
+    /// <summary>First day of each TAI − UTC value (IERS Bulletin C), in whole seconds from 10 upward. No leap second has followed 2017-01-01.</summary>
+    private static readonly DateTime[] LeapSecondDates = new[]
+    {
+        (1972, 1), (1972, 7), (1973, 1), (1974, 1), (1975, 1), (1976, 1), (1977, 1), (1978, 1), (1979, 1), (1980, 1),
+        (1981, 7), (1982, 7), (1983, 7), (1985, 7), (1988, 1), (1990, 1), (1991, 1), (1992, 7), (1993, 7), (1994, 7),
+        (1996, 1), (1997, 7), (1999, 1), (2006, 1), (2009, 1), (2012, 7), (2015, 7), (2017, 1),
+    }.Select(d => new DateTime(d.Item1, d.Item2, 1, 0, 0, 0, DateTimeKind.Utc)).ToArray();
+
+    /// <summary>
+    /// TT − UTC in seconds. Exact from 1972 to today: the leap seconds plus 32.184 s. The last value is kept until 2050, since later
+    /// leap seconds cannot be known. Before 1972 and from 2050 it is ΔT (<see cref="DeltaTSeconds"/>).
+    /// </summary>
+    public static double TtMinusUtcSeconds(DateTime utc)
+    {
+        if (utc.Kind == DateTimeKind.Local) utc = utc.ToUniversalTime();
+        if (utc < LeapSecondDates[0] || utc.Year >= 2050) return DeltaTSeconds(utc.Year + (utc.DayOfYear - 0.5) / 365.25);
+        int k = LeapSecondDates.Length - 1;
+        while (utc < LeapSecondDates[k]) k--;
+        return 32.184 + 10 + k;
     }
 
     /// <summary>ΔT = TT − UT in seconds (Espenak &amp; Meeus polynomial fits, simplified).</summary>
@@ -60,7 +80,7 @@ public static class AstroTime
         if (year < 1941) { t = year - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * t * t * t; }
         if (year < 1961) { t = year - 1950; return 29.07 + 0.407 * t - t * t / 233 + t * t * t / 2547; }
         if (year < 1986) { t = year - 1975; return 45.45 + 1.067 * t - t * t / 260 - t * t * t / 718; }
-        if (year < 2005) { t = year - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t; }
+        if (year < 2005) { t = year - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t + 0.000651814 * t * t * t * t + 0.00002373599 * t * t * t * t * t; }
         if (year < 2050)
         {
             // Observed ΔT has stayed near 69 s since 2016; the published polynomial over-predicts it.
