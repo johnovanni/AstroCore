@@ -136,9 +136,30 @@ public class HorizonsSubPointTests(ITestOutputHelper output)
         new("neptune", "2030-06-01T00:00:00Z", 316.079612, -15.696498, true, 2.931900604259325E+01, 5.570253170717599E+00, -7.904619998398560E-01, -6.026376470775542E-04, 3.099832281903621E-03, -4.960712925927942E-05),
         new("pluto", "2026-12-08T00:00:00Z", 104.218889, 59.668489, false, 2.014618199061703E+01, -2.929748273727606E+01, -2.691779550901536E+00, 2.670484259337920E-03, 1.064260164689232E-03, -9.007580072580289E-04),
         new("pluto", "2030-06-01T00:00:00Z", 90.608092, 60.572635, false, 2.343853032075958E+01, -2.778794956706517E+01, -3.806468382710583E+00, 2.506569362607641E-03, 1.293666338463191E-03, -8.752999583481434E-04),
+
+        // Moons of other planets (id = 501, 502, 503, 504, 606, 801), fetched 2026-12-16: the same requests, and one more date near a Voyager flyby.
+        // Io to Titan are "{West-longitude positive}", Triton "{East-longitude positive}".
+        new("io", "1979-03-05T00:00:00Z", 211.215290, 0.642964, true, -3.217521076475431E+00, 4.195473504229877E+00, 5.487619210689099E-02, -2.046430095552056E-03, 4.928592880707718E-03, 5.356506148616140E-04),
+        new("io", "2026-12-08T00:00:00Z", 88.956714, -0.384974, true, -3.868135349345986E+00, 3.663035984034951E+00, 7.117831139901090E-02, 3.449039993310027E-03, -1.002199714252117E-02, 8.780302023902344E-05),
+        new("io", "2030-06-01T00:00:00Z", 160.566265, -3.299548, true, -3.183781406044046E+00, -4.346677858034037E+00, 8.944971036739131E-02, 2.225992911204116E-04, 4.072408915832894E-03, 8.400751703007927E-05),
+        new("europa", "1979-07-09T00:00:00Z", 162.990842, 0.703350, true, -3.929739834120390E+00, 3.594146974470478E+00, 7.314210224799210E-02, 1.889614733925499E-03, -1.563018978301470E-03, 3.262359412834272E-04),
+        new("europa", "2026-12-08T00:00:00Z", 138.696628, -0.849522, true, -3.865396491716724E+00, 3.661180989744409E+00, 7.118518681112437E-02, 2.253204864442930E-03, -2.824134024428653E-03, 3.592110421248559E-04),
+        new("europa", "2030-06-01T00:00:00Z", 22.801688, -2.927822, true, -3.187376191725939E+00, -4.352550720856784E+00, 8.922063558574599E-02, 1.366925676511887E-02, -6.381667805802640E-03, -6.833686106037222E-05),
+        new("ganymede", "1979-07-09T00:00:00Z", 196.784442, 0.312827, true, -3.925624241266033E+00, 3.594440524781964E+00, 7.322678804670890E-02, -1.948262980285006E-03, 1.525141864829284E-04, 3.556823255129310E-04),
+        new("ganymede", "2026-12-08T00:00:00Z", 73.842705, -0.326000, true, -3.872295076859074E+00, 3.660962570788529E+00, 7.103283934972443E-02, -1.301891014993104E-03, -9.978543816427127E-03, 1.243864491140763E-05),
+        new("ganymede", "2030-06-01T00:00:00Z", 224.355590, -3.395490, true, -3.186516802804588E+00, -4.341154120770113E+00, 8.962353768740591E-02, -2.711087042815786E-04, -4.474964037327033E-03, -2.268771102668564E-04),
+        new("callisto", "1979-07-08T00:00:00Z", 179.549623, 0.263747, true, -3.917997693103608E+00, 3.594248751879245E+00, 7.294567205477705E-02, -1.734270006883763E-03, -1.937516111984075E-03, 2.928990633319331E-04),
+        new("callisto", "2026-12-08T00:00:00Z", 96.430683, -0.491864, true, -3.872295068058887E+00, 3.654138089115753E+00, 7.085695243812885E-02, -1.033448659887705E-03, -7.175987045022934E-03, 1.325749077703802E-04),
+        new("callisto", "2030-06-01T00:00:00Z", 69.855039, -3.009938, true, -3.179674166855510E+00, -4.359082693259745E+00, 8.910819134619470E-02, 1.006693460580288E-02, -1.661950010212249E-03, 1.324753647190192E-05),
+        new("titan", "1980-11-12T00:00:00Z", 186.556961, 6.043697, true, -9.493352187312928E+00, -3.573856469847955E-01, 3.819543726286376E-01, -1.089276158669389E-03, -2.785224085775503E-03, -1.253002613595952E-03),
+        new("titan", "2026-12-08T00:00:00Z", 108.130290, -6.251176, true, 9.155118530556379E+00, 2.143289483122804E+00, -4.047177485192838E-01, -4.284505846333925E-03, 4.102478605809257E-03, 9.162259411031059E-04),
+        new("titan", "2030-06-01T00:00:00Z", 312.545681, -24.480422, true, 4.772032048197518E+00, 7.742984273717105E+00, -3.259971679691655E-01, -5.918014880463199E-03, 5.777996368911897E-03, -1.239249849804319E-03),
+        new("triton", "1989-08-25T00:00:00Z", 316.670056, -44.815530, false, 6.000721093490063E+00, -2.960936188066789E+01, 4.696729597088981E-01, 9.600006110856694E-04, -7.890563855388116E-04, -1.449682100417089E-04),
+        new("triton", "2026-12-08T00:00:00Z", 200.500532, -30.026481, false, 2.982339594207046E+01, 1.594522709529891E+00, -7.185806798002174E-01, 8.243740830687777E-04, 5.233742586387724E-03, 9.638822365488984E-04),
+        new("triton", "2030-06-01T00:00:00Z", 307.119308, -22.862485, false, 2.932018600658396E+01, 5.572183539289003E+00, -7.897520784678819E-01, 1.122917981687189E-03, 2.713696954507671E-03, -1.866937871908657E-03),
     ];
 
-    private void CheckStage2SubObserver(string bodyId, IBodyRotation rotation)
+    private void CheckStage2SubObserver(string bodyId, IBodyRotation rotation, int count = 2, double toleranceDeg = Stage2ToleranceDeg)
     {
         var (a, b) = BodyConstants.Radii(bodyId);
         var cases = Stage2Cases.Where(c => c.BodyId == bodyId).Select(c =>
@@ -150,7 +171,7 @@ public class HorizonsSubPointTests(ITestOutputHelper output)
             var expected = new GeoPosition(phi, GeoPosition.NormalizeLongitude(c.WestPositive ? -c.LonDeg : c.LonDeg));
             return (utc, expected, BodySubPoints.SubObserverPoint(Helio, rotation, EarthHelio, utc));
         }).ToList();
-        Assert.Equal(2, cases.Count);
+        Assert.Equal(count, cases.Count);
         double worst = 0;
         foreach (var (utc, expected, actual) in cases)
         {
@@ -158,7 +179,7 @@ public class HorizonsSubPointTests(ITestOutputHelper output)
             worst = Math.Max(worst, err);
             output.WriteLine($"{bodyId} sub-observer {utc:yyyy-MM-dd}: error {err:F4} deg; Horizons ({expected.LatitudeDeg:F4}, {expected.LongitudeDeg:F4}), AstroCore ({actual.LatitudeDeg:F4}, {actual.LongitudeDeg:F4})");
         }
-        Assert.True(worst <= Stage2ToleranceDeg, $"{bodyId} worst sub-observer error {worst:F4} deg > {Stage2ToleranceDeg} deg");
+        Assert.True(worst <= toleranceDeg, $"{bodyId} worst sub-observer error {worst:F4} deg > {toleranceDeg} deg");
     }
 
     [Fact] public void MercurySubObserver() => CheckStage2SubObserver("mercury", BodyRotations.Mercury);
@@ -168,4 +189,12 @@ public class HorizonsSubPointTests(ITestOutputHelper output)
     [Fact] public void UranusSubObserver() => CheckStage2SubObserver("uranus", BodyRotations.Uranus);
     [Fact] public void NeptuneSubObserver() => CheckStage2SubObserver("neptune", BodyRotations.Neptune);
     [Fact] public void PlutoSubObserver() => CheckStage2SubObserver("pluto", BodyRotations.Pluto);
+
+    // Tighter than the planets: 0.05 deg is about 2 km on these moons. Horizons turns them with the same IAU models.
+    [Fact] public void IoSubObserver() => CheckStage2SubObserver("io", BodyRotations.Io, 3, 0.05);
+    [Fact] public void EuropaSubObserver() => CheckStage2SubObserver("europa", BodyRotations.Europa, 3, 0.05);
+    [Fact] public void GanymedeSubObserver() => CheckStage2SubObserver("ganymede", BodyRotations.Ganymede, 3, 0.05);
+    [Fact] public void CallistoSubObserver() => CheckStage2SubObserver("callisto", BodyRotations.Callisto, 3, 0.05);
+    [Fact] public void TitanSubObserver() => CheckStage2SubObserver("titan", BodyRotations.Titan, 3, 0.05);
+    [Fact] public void TritonSubObserver() => CheckStage2SubObserver("triton", BodyRotations.Triton, 3, 0.05);
 }

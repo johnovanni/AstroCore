@@ -14,4 +14,10 @@ public static class BodyRotations
     public static IauRotationModel Uranus { get; } = new(IauRotationElements.Uranus);
     public static IauRotationModel Neptune { get; } = new(IauRotationElements.Neptune);
     public static IauRotationModel Pluto { get; } = new(IauRotationElements.Pluto);
+    public static IauRotationModel Io { get; } = new(IauRotationElements.Io);
+    public static IauRotationModel Europa { get; } = new(IauRotationElements.Europa);
+    public static IauRotationModel Ganymede { get; } = new(IauRotationElements.Ganymede);
+    public static IauRotationModel Callisto { get; } = new(IauRotationElements.Callisto);
+    public static IauRotationModel Titan { get; } = new(IauRotationElements.Titan);
+    public static IauRotationModel Triton { get; } = new(IauRotationElements.Triton);
 }

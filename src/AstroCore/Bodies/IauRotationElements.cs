@@ -213,4 +213,60 @@ public sealed record IauRotationElements(Polynomial Alpha0, Polynomial Delta0, P
         new Polynomial(-6.163, 0, 0),
         new Polynomial(302.695, 56.3625225, 0),
         []);
+
+    // ---- Moons of other planets. ----
+    // Source: Archinal et al. 2018 (IAU WGCCRE 2015 report), doi:10.1007/s10569-017-9805-5, Table 2, as carried by NAIF pck00011.tpc
+    // (SHA-256 3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1; BODYnnn_POLE_RA/DEC/PM, BODYnnn_NUT_PREC_RA/DEC/PM).
+    // They keep one side toward their planet. Angle rates are per Julian century T in the table and divided by 36525 here.
+
+    // J3 to J8, the angles of Jupiter's moons (BODY5_NUT_PREC_ANGLES).
+    private static PeriodicTerm J3(double a, double d, double w) => new(a, d, w, 283.90, 4850.7 / DaysPerCentury, 0);
+    private static PeriodicTerm J4(double a, double d, double w) => new(a, d, w, 355.80, 1191.3 / DaysPerCentury, 0);
+    private static PeriodicTerm J5(double a, double d, double w) => new(a, d, w, 119.90, 262.1 / DaysPerCentury, 0);
+    private static PeriodicTerm J6(double a, double d, double w) => new(a, d, w, 229.80, 64.3 / DaysPerCentury, 0);
+    private static PeriodicTerm J7(double a, double d, double w) => new(a, d, w, 352.25, 2382.6 / DaysPerCentury, 0);
+    private static PeriodicTerm J8(double a, double d, double w) => new(a, d, w, 113.35, 6070.0 / DaysPerCentury, 0);
+
+    /// <summary>Io (BODY501_*): α0 = 268.05 − 0.009T + 0.094 sin J3 + 0.024 sin J4; δ0 = 64.50 + 0.003T + 0.040 cos J3 + 0.011 cos J4;
+    /// W = 200.39 + 203.4889538d − 0.085 sin J3 − 0.022 sin J4.</summary>
+    public static IauRotationElements Io { get; } = new(
+        new Polynomial(268.05, -0.009, 0), new Polynomial(64.50, 0.003, 0), new Polynomial(200.39, 203.4889538, 0),
+        [J3(0.094, 0.040, -0.085), J4(0.024, 0.011, -0.022)]);
+
+    /// <summary>Europa (BODY502_*): α0 = 268.08 − 0.009T + 1.086 sin J4 + 0.060 sin J5 + 0.015 sin J6 + 0.009 sin J7;
+    /// δ0 = 64.51 + 0.003T + 0.468 cos J4 + 0.026 cos J5 + 0.007 cos J6 + 0.002 cos J7;
+    /// W = 36.022 + 101.3747235d − 0.980 sin J4 − 0.054 sin J5 − 0.014 sin J6 − 0.008 sin J7.</summary>
+    public static IauRotationElements Europa { get; } = new(
+        new Polynomial(268.08, -0.009, 0), new Polynomial(64.51, 0.003, 0), new Polynomial(36.022, 101.3747235, 0),
+        [J4(1.086, 0.468, -0.980), J5(0.060, 0.026, -0.054), J6(0.015, 0.007, -0.014), J7(0.009, 0.002, -0.008)]);
+
+    /// <summary>Ganymede (BODY503_*): α0 = 268.20 − 0.009T − 0.037 sin J4 + 0.431 sin J5 + 0.091 sin J6;
+    /// δ0 = 64.57 + 0.003T − 0.016 cos J4 + 0.186 cos J5 + 0.039 cos J6; W = 44.064 + 50.3176081d + 0.033 sin J4 − 0.389 sin J5 − 0.082 sin J6.</summary>
+    public static IauRotationElements Ganymede { get; } = new(
+        new Polynomial(268.20, -0.009, 0), new Polynomial(64.57, 0.003, 0), new Polynomial(44.064, 50.3176081, 0),
+        [J4(-0.037, -0.016, 0.033), J5(0.431, 0.186, -0.389), J6(0.091, 0.039, -0.082)]);
+
+    /// <summary>Callisto (BODY504_*): α0 = 268.72 − 0.009T − 0.068 sin J5 + 0.590 sin J6 + 0.010 sin J8;
+    /// δ0 = 64.83 + 0.003T − 0.029 cos J5 + 0.254 cos J6 − 0.004 cos J8; W = 259.51 + 21.5710715d + 0.061 sin J5 − 0.533 sin J6 − 0.009 sin J8.</summary>
+    public static IauRotationElements Callisto { get; } = new(
+        new Polynomial(268.72, -0.009, 0), new Polynomial(64.83, 0.003, 0), new Polynomial(259.51, 21.5710715, 0),
+        [J5(-0.068, -0.029, 0.061), J6(0.590, 0.254, -0.533), J8(0.010, -0.004, -0.009)]);
+
+    /// <summary>Titan, the solid surface (BODY606_*): α0 = 39.4827; δ0 = 83.4279; W = 186.5855 + 22.5769768d.</summary>
+    public static IauRotationElements Titan { get; } = new(
+        new Polynomial(39.4827, 0, 0), new Polynomial(83.4279, 0, 0), new Polynomial(186.5855, 22.5769768, 0), []);
+
+    /// <summary>Triton (BODY801_*, retrograde: W decreases), with multiples of N7 = 177.85 + 52.316T:
+    /// α0 = 299.36 − 32.35 sin N7 − 6.28 sin 2N7 − 2.08 sin 3N7 − 0.74 sin 4N7 − 0.28 sin 5N7 − 0.11 sin 6N7 − 0.07 sin 7N7 − 0.02 sin 8N7 − 0.01 sin 9N7;
+    /// δ0 = 41.17 + 22.55 cos N7 + 2.10 cos 2N7 + 0.55 cos 3N7 + 0.16 cos 4N7 + 0.05 cos 5N7 + 0.02 cos 6N7 + 0.01 cos 7N7;
+    /// W = 296.53 − 61.2572637d + 22.25 sin N7 + 6.73 sin 2N7 + 2.05 sin 3N7 + 0.74 sin 4N7 + 0.28 sin 5N7 + 0.11 sin 6N7 + 0.05 sin 7N7
+    /// + 0.02 sin 8N7 + 0.01 sin 9N7.</summary>
+    public static IauRotationElements Triton { get; } = new(
+        new Polynomial(299.36, 0, 0), new Polynomial(41.17, 0, 0), new Polynomial(296.53, -61.2572637, 0),
+        [
+            N7(1, -32.35, 22.55, 22.25), N7(2, -6.28, 2.10, 6.73), N7(3, -2.08, 0.55, 2.05), N7(4, -0.74, 0.16, 0.74), N7(5, -0.28, 0.05, 0.28),
+            N7(6, -0.11, 0.02, 0.11), N7(7, -0.07, 0.01, 0.05), N7(8, -0.02, 0, 0.02), N7(9, -0.01, 0, 0.01),
+        ]);
+
+    private static PeriodicTerm N7(int times, double a, double d, double w) => new(a, d, w, times * 177.85, times * 52.316 / DaysPerCentury, 0);
 }
